@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pronostici Calcio</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f3f5f8;
+      color: #172033;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #071b3a, #0d4fa3);
+      color: white;
+      padding: 25px 18px 30px;
+      border-radius: 0 0 25px 25px;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      margin-bottom: 7px;
+    }
+
+    .header p {
+      opacity: 0.85;
+      font-size: 14px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 18px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: bold;
+      margin: 22px 0 12px;
+    }
+
+    .leagues {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .league {
+      background: white;
+      border-radius: 15px;
+      padding: 15px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .league:hover {
+      transform: translateY(-2px);
+    }
+
+    .league strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .league span {
+      color: #697386;
+      font-size: 13px;
+    }
+
+    .match {
+      background: white;
+      border-radius: 18px;
+      padding: 17px;
+      margin-bottom: 12px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+    }
+
+    .match-header {
+      display: flex;
+      justify-content: space-between;
+      color: #718096;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    .teams {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 17px;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .vs {
+      color: #9aa3b2;
+      font-size: 12px;
+    }
+
+    .prediction {
+      background: #f4f8ff;
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .prediction-title {
+      color: #0d4fa3;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .probabilities {
+      display: flex;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .prob {
+      flex: 1;
+      text-align: center;
+      background: white;
+      padding: 8px 4px;
+      border-radius: 8px;
+      font-size: 12px;
+    }
+
+    .prob strong {
+      display: block;
+      font-size: 16px;
+      margin-top: 3px;
+    }
+
+    .score {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .score-number {
+      background: #0d4fa3;
+      color: white;
+      padding: 7px 12px;
+      border-radius: 20px;
+      font-weight: bold;
+    }
+
+    .button {
+      width: 100%;
+      border: none;
+      background: #0d4fa3;
+      color: white;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: bold;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat {
+      background: white;
+      border-radius: 15px;
+      padding: 15px 8px;
+      text-align: center;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 20px;
+      color: #0d4fa3;
+      margin-bottom: 5px;
+    }
+
+    .stat span {
+      font-size: 11px;
+      color: #697386;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 30px 15px;
+      color: #8a93a3;
+      font-size: 11px;
+    }
+
+    @media (min-width: 700px) {
+      .leagues {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="header">
+    <h1>⚽ PRONOSTICI CALCIO</h1>
+    <p>Analisi statistica dei principali campionati europei</p>
+  </div>
+
+  <div class="container">
+
+    <div class="section-title">📊 Statistiche modello</div>
+
+    <div class="stats">
+      <div class="stat">
+        <strong>8</strong>
+        <span>Campionati</span>
+      </div>
+
+      <div class="stat">
+        <strong>0</strong>
+        <span>Partite analizzate</span>
+      </div>
+
+      <div class="stat">
+        <strong>V1.0</strong>
+        <span>Modello</span>
+      </div>
+    </div>
+
+    <div class="section-title">🏆 Campionati</div>
+
+    <div class="leagues">
+
+      <div class="league">
+        <strong>🇮🇹 Serie A</strong>
+        <span>Italia</span>
+      </div>
+
+      <div class="league">
+        <strong>🇮🇹 Serie B</strong>
+        <span>Italia</span>
+      </div>
+
+      <div class="league">
+        <strong>🇬🇧 Premier League</strong>
+        <span>Inghilterra</span>
+      </div>
+
+      <div class="league">
+        <strong>🇪🇸 La Liga</strong>
+        <span>Spagna</span>
+      </div>
+
+      <div class="league">
+        <strong>🇩🇪 Bundesliga</strong>
+        <span>Germania</span>
+      </div>
+
+      <div class="league">
+        <strong>🇫🇷 Ligue 1</strong>
+        <span>Francia</span>
+      </div>
+
+      <div class="league">
+        <strong>🇳🇱 Eredivisie</strong>
+        <span>Olanda</span>
+      </div>
+
+      <div class="league">
+        <strong>🇵🇹 Primeira Liga</strong>
+        <span>Portogallo</span>
+      </div>
+
+    </div>
+
+    <div class="section-title">🔥 Esempio analisi</div>
+
+    <div class="match">
+
+      <div class="match-header">
+        <span>🇮🇹 SERIE A</span>
+        <span>Analisi statistica</span>
+      </div>
+
+      <div class="teams">
+        <span>Inter</span>
+        <span class="vs">VS</span>
+        <span>Roma</span>
+      </div>
+
+      <div class="prediction">
+
+        <div class="prediction-title">
+          🎯 Probabilità 1X2
+        </div>
+
+        <div class="probabilities">
+
+          <div class="prob">
+            1
+            <strong>57%</strong>
+          </div>
+
+          <div class="prob">
+            X
+            <strong>24%</strong>
+          </div>
+
+          <div class="prob">
+            2
+            <strong>19%</strong>
+          </div>
+
+        </div>
+
+        <div class="score">
+          <span>Indice modello</span>
+          <span class="score-number">82/100</span>
+        </div>
+
+      </div>
+
+      <button class="button" onclick="mostraAnalisi()">
+        🔎 Vedi analisi completa
+      </button>
+
+    </div>
+
+    <div id="analisi"></div>
+
+    <div class="footer">
+      Strumento di analisi statistica. Le probabilità sono stime del modello
+      e non costituiscono garanzia di risultato.
+    </div>
+
+  </div>
+
+  <script>
+    function mostraAnalisi() {
+
+      const area = document.getElementById("analisi");
+
+      area.innerHTML = `
+        <div class="match">
+
+          <div class="section-title">
+            📈 Analisi Inter - Roma
+          </div>
+
+          <p style="margin-bottom:10px;">
+            Questa è una simulazione della V1.
+          </p>
+
+          <p style="margin-bottom:8px;">
+            ⚽ Gol attesi: <strong>2.6</strong>
+          </p>
+
+          <p style="margin-bottom:8px;">
+            📊 Over 1.5: <strong>82%</strong>
+          </p>
+
+          <p style="margin-bottom:8px;">
+            📊 Over 2.5: <strong>58%</strong>
+          </p>
+
+          <p style="margin-bottom:8px;">
+            🎯 Goal: <strong>63%</strong>
+          </p>
+
+          <p>
+            🔵 Pronostico modello: <strong>1X</strong>
+          </p>
+
+        </div>
+      `;
+    }
+  </script>
+
+</body>
+</html>
